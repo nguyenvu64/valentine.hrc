@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRC Valentine - Love & Be Loved</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #fff5f5 50%, #f0fff4 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.6);
+            animation: float-up 10s infinite ease-in;
+            font-size: 20px;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, #ffd700 0%, transparent 70%);
+            border-radius: 50%;
+            animation: sparkle 3s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #ffb6c1;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 182, 193, 0.5);
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(255, 182, 193, 0.3), 
+                        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(233, 30, 99, 0.1);
+        }
+
+        h2 {
+            color: #d81b60;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .hint-text {
+            background: linear-gradient(135deg, #fff0f3 0%, #f0fff4 100%);
+            padding: 20px;
+            border-radius: 20px;
+            border-left: 4px solid #ffb6c1;
+            margin: 20px 0;
+            font-style: italic;
+            color: #666;
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #ffb6c1;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            margin: 15px 0;
+            outline: none;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #e91e63;
+            box-shadow: 0 0 20px rgba(233, 30, 99, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #e91e63 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(233, 30, 99, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .option {
+            background: linear-gradient(135deg, #fff5f7 0%, #f5fff7 100%);
+            border: 2px solid #ffd1dc;
+            padding: 15px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .option:hover {
+            background: linear-gradient(135deg, #ffe0e6 0%, #e0f7e9 100%);
+            border-color: #ff6b9d;
+            transform: translateX(10px);
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            border-color: #4caf50;
+            animation: pulse 0.5s ease;
+        }
+
+        .option.wrong {
+            background: linear-gradient(135deg, #ffcdd2 0%, #ef9a9a 100%);
+            border-color: #f44336;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .error-msg {
+            color: #e91e63;
+            margin-top: 15px;
+            font-weight: 600;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .error-msg.show {
+            display: block;
+        }
+
+        .envelope {
+            position: relative;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe4e1 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 3px solid #ffb6c1;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.2);
+        }
+
+        .envelope::before {
+            content: '💌';
+            font-size: 3rem;
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 0 10px;
+            border-radius: 50%;
+        }
+
+        .letter-card {
+            background: linear-gradient(135deg, #fffef0 0%, #fff9e6 100%);
+            border: 2px solid #f0e68c;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .letter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(240, 230, 140, 0.3) 10px,
+                rgba(240, 230, 140, 0.3) 20px
+            );
+            border-radius: 20px 20px 0 0;
+        }
+
+        .letter-content {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #5d4037;
+            white-space: pre-wrap;
+        }
+
+        .highlight-name {
+            color: #e91e63;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .final-image {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+            border: 5px solid white;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 25px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.4rem;
+            }
+            
+            .letter-content {
+                font-size: 1.1rem;
+            }
+        }
+
+        .success-check {
+            font-size: 4rem;
+            color: #4caf50;
+            margin: 20px 0;
+            animation: bounceIn 0.6s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .image-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #ffb6c1;
+            border-top-color: #e91e63;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .progress {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ffd1dc;
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: #e91e63;
+            transform: scale(1.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">🎵</button>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="./7532522126052-_1_.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        
+        <div class="card step active" id="step1">
+            <div class="card-content">
+                <div class="progress">
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                </div>
+                <div style="font-size: 3rem; margin-bottom: 20px;">💝</div>
+                <h1>Happy Valentine's Day</h1>
+                <h2 style="color: #666; font-size: 1.3rem; margin-bottom: 30px;">HRC Love & Be Loved</h2>
+                
+                <p style="font-size: 1.3rem; color: #e91e63; font-weight: 600; margin-bottom: 25px;">
+                    Tên HRC của cháu là gì
+                </p>
+                
+                <input type="text" id="hrcName" placeholder="Nhập tên HRC của cháu..." autocomplete="off">
+                
+                <button class="btn" onclick="goToStep2()">
+                    Tiếp tục 💗
+                </button>
+                
+                <div class="error-msg" id="error1">Vui lòng nhập tên của cháu nhé! 💕</div>
+            </div>
+        </div>
+
+        <div class="card step" id="step2">
+            <div class="card-content">
+                <div class="progress">
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                </div>
+                <div class="envelope">
+                    <p style="margin-top: 20px; font-size: 1rem; line-height: 1.8; color: #666;">
+                        Đây là ngày cả thế giới tôn vinh tình yêu đôi lứa, tình cảm giữa các cặp tình nhân và bạn đời. Vào ngày này, người ta thường bày tỏ tình cảm với nhau bằng cách gửi trao những tấm thiệp, socola và những món quà đặc biệt khác cho người họ yêu thương
+                    </p>
+                </div>
+                
+                <input type="password" id="password" placeholder="Nhập mật mã..." maxlength="4">
+                
+                <button class="btn" onclick="checkPassword()">
+                    Mở khóa 💌
+                </button>
+                
+                <div class="error-msg" id="error2">Thử lại nhé 💌</div>
+            </div>
+        </div>
+
+        <div class="card step" id="step3">
+            <div class="card-content">
+                <div class="progress">
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                </div>
+                <div style="font-size: 3rem; margin-bottom: 20px;">💖</div>
+                <h2>Biểu tượng phổ biến nhất của Valentine là gì?</h2>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer3('A')">
+                        A. Ngôi sao ⭐
+                    </div>
+                    <div class="option" onclick="checkAnswer3('B')">
+                        B. Mặt trời ☀️
+                    </div>
+                    <div class="option" onclick="checkAnswer3('C')">
+                        C. Trái tim ❤️
+                    </div>
+                    <div class="option" onclick="checkAnswer3('D')">
+                        D. Đám mây ☁️
+                    </div>
+                </div>
+                
+                <div class="error-msg" id="error3">Chưa đúng rồi, thử lại nhé! 💝</div>
+            </div>
+        </div>
+
+        <div class="card step" id="step4">
+            <div class="card-content">
+                <div class="progress">
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                </div>
+                <div style="font-size: 3rem; margin-bottom: 20px;">💝</div>
+                <h2>Valentine không chỉ dành cho các cặp đôi mà còn là dịp để:</h2>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer4('A')">
+                        A. So sánh hạnh phúc 😔
+                    </div>
+                    <div class="option" onclick="checkAnswer4('B')">
+                        B. Tặng quà cho thật nhiều người 🎁
+                    </div>
+                    <div class="option" onclick="checkAnswer4('C')">
+                        C. Thể hiện sự quan tâm và trân trọng 💕
+                    </div>
+                    <div class="option" onclick="checkAnswer4('D')">
+                        D. Đăng ảnh thật đẹp 📸
+                    </div>
+                </div>
+                
+                <div class="error-msg" id="error4">Chưa đúng rồi, thử lại nhé! 💝</div>
+            </div>
+        </div>
+
+        <div class="card step" id="step5">
+            <div class="card-content">
+                <div class="progress">
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot"></div>
+                </div>
+                <div style="font-size: 3rem; margin-bottom: 20px;">💚</div>
+                <h2>Một trong những giá trị văn hóa đặc trưng của HRC là:</h2>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer5('A')">
+                        A. Work Hard & Win Big 💼
+                    </div>
+                    <div class="option" onclick="checkAnswer5('B')">
+                        B. Love & Be Loved 💕
+                    </div>
+                    <div class="option" onclick="checkAnswer5('C')">
+                        C. Lead & Influence 🎯
+                    </div>
+                    <div class="option" onclick="checkAnswer5('D')">
+                        D. Compete & Conquer 🏆
+                    </div>
+                </div>
+                
+                <div class="error-msg" id="error5">Chưa đúng rồi, thử lại nhé! 💝</div>
+            </div>
+        </div>
+
+        <div class="card step" id="step6" style="max-width: 800px;">
+            <div class="card-content">
+                <div class="progress">
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot active"></div>
+                </div>
+                <div style="font-size: 3rem; margin-bottom: 20px;">💌</div>
+                <h1 style="font-size: 2rem; margin-bottom: 20px;">Thư Gửi Cháu</h1>
+                
+                <img src="./Screenshot 2026-02-12 202627(1).png" 
+                     alt="HRC Valentine Memory" 
+                     class="final-image"
+                     onerror="this.src='https://placehold.co/600x400/ffb6c1/ffffff?text=HRC+Valentine+Memory'">
+                
+                <div class="letter-card">
+                    <div class="letter-content" id="letterContent"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let hrcName = '';
+        let isMusicPlaying = false;
+        let currentStep = 1;
+        const bgMusic = document.getElementById('bgMusic');
+
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const hearts = ['💕', '💖', '💗', '💓', '💝', '🌸', '✨'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        function createSparkles() {
+            const container = document.querySelector('.container');
+            for (let i = 0; i < 10; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(sparkle);
+            }
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('musicToggle');
+            
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                btn.textContent = '🔇';
+                isMusicPlaying = false;
+            } else {
+                bgMusic.play().catch(e => console.log('Autoplay prevented:', e));
+                btn.textContent = '🎵';
+                isMusicPlaying = true;
+            }
+        }
+
+        function tryAutoplay() {
+            if (!isMusicPlaying) {
+                bgMusic.volume = 0.2;
+                bgMusic.play().then(() => {
+                    isMusicPlaying = true;
+                    document.getElementById('musicToggle').textContent = '🎵';
+                }).catch(e => {
+                    console.log('Autoplay prevented, waiting for user interaction');
+                });
+            }
+        }
+
+        function playSuccessSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(1046.5, audioContext.currentTime + 0.1);
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+                
+                const osc2 = audioContext.createOscillator();
+                const gain2 = audioContext.createGain();
+                osc2.connect(gain2);
+                gain2.connect(audioContext.destination);
+                
+                osc2.frequency.setValueAtTime(659.25, audioContext.currentTime);
+                gain2.gain.setValueAtTime(0.08, audioContext.currentTime);
+                gain2.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+                
+                osc2.start(audioContext.currentTime + 0.1);
+                osc2.stop(audioContext.currentTime + 0.5);
+                
+            } catch (e) {
+                console.log('Audio play failed:', e);
+            }
+        }
+
+        function showStep(stepNum) {
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById('step' + stepNum).classList.add('active');
+            currentStep = stepNum;
+            window.scrollTo(0, 0);
+        }
+
+        function goToStep2() {
+            tryAutoplay();
+            const nameInput = document.getElementById('hrcName');
+            hrcName = nameInput.value.trim();
+            
+            if (!hrcName) {
+                document.getElementById('error1').classList.add('show');
+                nameInput.style.animation = 'shake 0.5s ease';
+                setTimeout(() => {
+                    nameInput.style.animation = '';
+                }, 500);
+                return;
+            }
+            
+            document.getElementById('error1').classList.remove('show');
+            playSuccessSound();
+            setTimeout(() => showStep(2), 300);
+        }
+
+        function checkPassword() {
+            tryAutoplay();
+            const input = document.getElementById('password');
+            const error = document.getElementById('error2');
+            
+            if (input.value === '1402') {
+                error.classList.remove('show');
+                playSuccessSound();
+                setTimeout(() => showStep(3), 300);
+            } else {
+                error.classList.add('show');
+                input.parentElement.style.animation = 'shake 0.5s ease';
+                setTimeout(() => {
+                    input.parentElement.style.animation = '';
+                }, 500);
+                input.value = '';
+            }
+        }
+
+        function checkAnswer3(answer) {
+            tryAutoplay();
+            const options = document.querySelectorAll('#step3 .option');
+            const error = document.getElementById('error3');
+            
+            options.forEach(opt => opt.classList.remove('correct', 'wrong'));
+            
+            if (answer === 'C') {
+                event.target.classList.add('correct');
+                error.classList.remove('show');
+                playSuccessSound();
+                setTimeout(() => showStep(4), 800);
+            } else {
+                event.target.classList.add('wrong');
+                error.classList.add('show');
+                setTimeout(() => {
+                    event.target.classList.remove('wrong');
+                }, 500);
+            }
+        }
+
+        function checkAnswer4(answer) {
+            tryAutoplay();
+            const options = document.querySelectorAll('#step4 .option');
+            const error = document.getElementById('error4');
+            
+            options.forEach(opt => opt.classList.remove('correct', 'wrong'));
+            
+            if (answer === 'C') {
+                event.target.classList.add('correct');
+                error.classList.remove('show');
+                playSuccessSound();
+                setTimeout(() => showStep(5), 800);
+            } else {
+                event.target.classList.add('wrong');
+                error.classList.add('show');
+                setTimeout(() => {
+                    event.target.classList.remove('wrong');
+                }, 500);
+            }
+        }
+
+        function checkAnswer5(answer) {
+            tryAutoplay();
+            const options = document.querySelectorAll('#step5 .option');
+            const error = document.getElementById('error5');
+            
+            options.forEach(opt => opt.classList.remove('correct', 'wrong'));
+            
+            if (answer === 'B') {
+                event.target.classList.add('correct');
+                error.classList.remove('show');
+                playSuccessSound();
+                setTimeout(() => {
+                    showStep(6);
+                    renderLetter();
+                }, 800);
+            } else {
+                event.target.classList.add('wrong');
+                error.classList.add('show');
+                setTimeout(() => {
+                    event.target.classList.remove('wrong');
+                }, 500);
+            }
+        }
+
+        function renderLetter() {
+            const letterHTML = `Chính là cháu Bác đây rồi,
+Gửi cháu <span class="highlight-name">${hrcName}</span> của Bác, 
+
+Valentine này, Bác muốn gửi đến cháu một điều giản dị nhưng chân thành: dù cháu đang ở vị trí nào trong hành trình của mình với HRC, tình cảm dành cho cháu vẫn luôn vẹn nguyên. Ở HRC, điều khiến Bác trân quý không chỉ là những gì cháu đã làm, mà là cách cháu đã hiện diện bằng sự tử tế, bằng cá tính riêng và bằng cả những cảm xúc rất thật của mình.
+
+Có thể có những giai đoạn cháu ở rất gần mái nhà xanh lá này, cũng có lúc cháu đã bước sang một chặng đường mới. Nhưng HRC chưa bao giờ chỉ là một Câu Lạc Bộ, nó là một gia đình. Đó là nơi lưu giữ những phiên bản khác nhau của cháu - từ những ngày còn bỡ ngỡ đến lúc vững vàng hơn. Và dù thời gian trôi qua thế nào, Bác tin những ký ức ấy vẫn âm thầm ở lại trong tim cháu. Bác không mong cháu phải trở thành điều gì lớn lao.
+
+Bác chỉ mong cháu luôn nhớ rằng đã từng có một mái nhà nhìn cháu bằng ánh mắt tự hào và yêu thương rất nhiều. Dù cháu còn đồng hành hay đã rẽ hướng, cháu vẫn là một phần của câu chuyện mang tên HRC, một phần không thể thay thế.
+
+Valentine không chỉ là ngày nói về yêu thương giữa người với người, mà còn là dịp để nhắc rằng: "Chúng tôi đến với nhau vì công việc và ở lại là vì Con người". Với Bác, cháu luôn là những mầm xanh, luôn là HRCer, là gia đình của Bác và đại gia đình HRC.
+
+Tin và yêu cháu của Bác💚
+Bộ Bộ`;
+            
+            document.getElementById('letterContent').innerHTML = letterHTML;
+        }
+
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                if (currentStep === 1) goToStep2();
+                else if (currentStep === 2) checkPassword();
+            }
+        });
+
+        window.onload = function() {
+            createHearts();
+            createSparkles();
+            bgMusic.volume = 0.2;
+        };
+    </script>
+</body>
+</html>
